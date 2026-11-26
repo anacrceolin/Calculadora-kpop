@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7dce8"><title>♡ GOM Studio | Calculadora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-icon">♡</span><div><b>GOM STUDIO</b><small>group order calculator</small></div></div><span class="top-note">made with love ✦</span></header>
+<main class="wrap">
+  <section class="hero"><div class="eyebrow">YOUR K-POP GROUP ORDER TOOL</div><h1>Calculadora <em>GOM</em></h1><p>Organize custos, converta moedas e descubra quanto cobrar em cada etapa do seu group order.</p></section>
+  <div class="tabs"><button class="tab active" data-tab="calc">♡ Calculadora</button><button class="tab" data-tab="settings">⚙ Configurações</button></div>
+  <section id="calc" class="panel">
+    <div class="section-head"><div><span class="step">01 / PRODUTO</span><h2>O que estamos comprando?</h2></div><span class="sticker">♡ GOM PICK</span></div>
+    <div class="grid">
+      <label>Nome do produto<input id="product" placeholder="Ex.: SKZ album / photocard"></label>
+      <label>Categoria<select id="category"><option>Álbum</option><option>Photocard</option><option>Merch</option><option>Lightstick</option><option>DVD / Blu-ray</option><option>Outro</option></select></label>
+      <label>Preço unitário<input id="price" type="number" min="0" step="0.01" value="25"></label>
+      <label>Moeda do produto<select id="currency"><option value="KRW">KRW — Won sul-coreano</option><option value="JPY">JPY — Iene japonês</option><option value="USD">USD — Dólar americano</option><option value="CNY">CNY — Yuan chinês</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Libra</option><option value="BRL">BRL — Real</option></select></label>
+      <label>Quantidade de unidades<input id="qty" type="number" min="1" step="1" value="1"></label>
+      <label>Quantidade de participantes<input id="people" type="number" min="1" step="1" value="1"></label>
+    </div>
+    <div class="section-head subhead"><div><span class="step">02 / CUSTOS EXTRAS</span><h2>Fretes e taxas</h2></div></div>
+    <div class="grid">
+      <label>Frete internacional total<input id="intlShip" type="number" min="0" step="0.01" value="0"></label>
+      <label>Moeda do frete<select id="shipCurrency"><option value="USD">USD — Dólar americano</option><option value="KRW">KRW — Won sul-coreano</option><option value="JPY">JPY — Iene japonês</option><option value="CNY">CNY — Yuan chinês</option><option value="EUR">EUR — Euro</option><option value="BRL">BRL — Real</option></select></label>
+      <label>Taxas / impostos (%)<input id="tax" type="number" min="0" step="0.1" value="0"></label>
+      <label>Taxa de serviço da GOM (%)<input id="service" type="number" min="0" step="0.1" value="0"></label>
+      <label>Frete nacional por participante (R$)<input id="domestic" type="number" min="0" step="0.01" value="0"></label>
+      <label>Outros custos (R$)<input id="other" type="number" min="0" step="0.01" value="0"></label>
+    </div>
+    <div class="rate-line"><span id="rateStatus">Cotação automática será carregada ao abrir.</span><button class="text-btn" id="refresh">↻ Atualizar cotação</button></div>
+    <div class="actions"><button class="primary" id="calculate">Calcular pedido ✦</button><button class="secondary" id="reset">Limpar</button></div>
+    <div id="error" class="error" role="alert"></div>
+    <div id="results" class="results hidden">
+      <div class="result-title"><div><span class="step">03 / RESUMO DO PEDIDO</span><h2>Seu orçamento ♡</h2></div><button class="secondary small" id="copy">Copiar resumo</button></div>
+      <div class="total-card"><span>VALOR ESTIMADO POR PARTICIPANTE</span><strong id="perPerson">R$ 0,00</strong><small id="rateDetail"></small></div>
+      <div class="breakdown" id="breakdown"></div>
+      <p class="disclaimer">Estimativa baseada em taxas de referência. O valor efetivamente cobrado pela loja, operadora do cartão, banco ou transportadora pode variar. Confira as regras de divisão antes de abrir o GO.</p>
+    </div>
+  </section>
+  <section id="settings" class="panel hidden">
+    <div class="section-head"><div><span class="step">CUSTOMIZE SUA GOM</span><h2>Configurações</h2></div><span class="sticker">✧ ADMIN</span></div>
+    <p class="muted">A cotação automática é uma referência. Se sua plataforma de pagamento usar uma taxa diferente, você pode aplicar um ajuste manual.</p>
+    <label class="check"><input id="manualToggle" type="checkbox"> Usar cotação manual no lugar da automática</label>
+    <label>Taxa manual (quantos R$ por 1 unidade da moeda)<input id="manualRate" type="number" min="0" step="0.000001" placeholder="Ex.: 0,0038"></label>
+    <label>Nome da sua GOM<input id="gomName" placeholder="Ex.: Moonlight GOM"></label>
+    <button class="primary" id="saveSettings">Salvar configurações ♡</button>
+    <p class="tiny">As configurações ficam salvas neste navegador. Não compartilhe este dispositivo se outras pessoas não devem acessar seus dados.</p>
+  </section>
+  <footer>♡ GOM STUDIO <span>•</span> Cotações via Frankfurter API <span>•</span> Feito para STAYs e outros fandoms</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
